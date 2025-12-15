@@ -2,7 +2,7 @@ import {ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChange
 import {provideRouter, withComponentInputBinding} from '@angular/router';
 
 import {routes} from './app.routes';
-import {provideClientHydration, withEventReplay} from '@angular/platform-browser';
+import {provideClientHydration, withIncrementalHydration} from '@angular/platform-browser';
 import {provideHttpClient} from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
@@ -10,6 +10,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideHttpClient(),
-    provideRouter(routes, withComponentInputBinding()), provideClientHydration(withEventReplay())
+    provideRouter(routes, withComponentInputBinding()),
+    provideClientHydration(withIncrementalHydration())
   ]
 };

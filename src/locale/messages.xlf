@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="fr">
+  <file id="ngi18n" original="ng.template">
+    <unit id="fullName">
+      <notes>
+        <note category="location">src/app/pages/navbar-component/navbar-component.html:6,7</note>
+        <note category="description">The full name of the practitioner</note>
+        <note category="meaning">Name of the practitioner</note>
+      </notes>
+      <segment>
+        <source>Louise Servais</source>
+      </segment>
+    </unit>
+    <unit id="jobName">
+      <notes>
+        <note category="location">src/app/pages/navbar-component/navbar-component.html:7,12</note>
+        <note category="description">The name that explain the job</note>
+        <note category="meaning">Name of the job</note>
+      </notes>
+      <segment>
+        <source>Psychologue</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

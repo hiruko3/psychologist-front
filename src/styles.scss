@@ -1,0 +1,28 @@
+@use "sass:color";
+@use "token";
+
+:root, html { font-size: 16px; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body), serif;
+  line-height: 1.5;
+}
+
+
+.flex {
+  display: flex;
+}
+
+.flex-direction-row {
+  flex-direction: row;
+}
+
+.justify-contents-center {
+  justify-content: center;
+}
+
+.align-items-center {
+  align-items: center;
+}

@@ -1,1 +1,31 @@
-<p>navbar-component works! CSR</p>
+<header class="site-header" [class.is-scrolled]="scrolled()">
+  <div class="container">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <span class="brand-text">
+        <strong i18n="Name of the practitioner|The full name of the practitioner@@fullName" aria-label="Nom et prénom du praticien">LOUISE SERVAIS</strong>
+        <small i18n="Name of the job|The name that explain the job@@jobName" aria-label="Métier du praticien">Psychologue</small>
+      </span>
+    </a>
+  <div class="spacer"></div>
+    <button class="burger"
+            aria-label="Ouvrir/fermer la navigation"
+            [attr.aria-expanded]="menuOpen()"
+            (click)="toggleMenu()">
+      <span class="burger-bar"></span>
+      <span class="burger-bar"></span>
+      <span class="burger-bar"></span>
+    </button>
+
+    <nav class="main-nav text-nav" [class.open]="menuOpen()" aria-label="Navigation principale" >
+      <a routerLink="/" fragment="specialites" (click)="closeMenu()"
+         i18n="Speciality section name|The speciality of the practitioner@@specialitySection" aria-label="Aller vers la spécialité du praticien" >
+        Spécialités</a>
+      <a routerLink="/" fragment="diplomes" (click)="closeMenu()"
+         i18n="Diplomas section name |Diplomas of the practitioner@@diplomaSection" aria-label="Aller vers la page des diplômes du praticien">
+        Diplômes</a>
+      <a routerLink="/" fragment="contact" (click)="closeMenu()"
+         i18n="Contact section name |The contact of the practitioner@@contactSection" aria-label="Aller vers la page de contact du praticien">
+        Contact</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,10 @@
+@for (speciality of specialities; track speciality) {
+  <app-card>
+    <div icon>
+      <img [src]="speciality.icon" alt="{{speciality.header}}" fill/>
+    </div>
+    <div header>{{ speciality.header }}</div>
+    <div body>{{ speciality.body }}</div>
+  </app-card>
+
+}

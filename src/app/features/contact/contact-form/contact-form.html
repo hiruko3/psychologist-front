@@ -1,0 +1,78 @@
+
+<form
+  [formGroup]="contactForm"
+  id="form-contact"
+  class="contact-form"
+  (ngSubmit)="onSubmit()"
+  novalidate
+  aria-labelledby="contact-form-title"
+>
+  <h2 id="contact-form-title" class="visually-hidden" i18n="Contact Form|Contact form title@@contactFormTitle">Formulaire de contact</h2>
+  <!-- Nom -->
+  <div class="field">
+    <label for="firstName" class="label"><strong>Nom</strong></label>
+    <input
+      id="firstName"
+      type="text"
+      formControlName="firstName"
+      class="input"
+      autocomplete="name"
+      inputmode="text"
+      required
+      aria-required="true"
+      [attr.aria-invalid]="isInvalid('firstName')"
+      [attr.aria-describedby]="isInvalid('firstName') ? 'firstName-error' : null"
+    />
+    <app-control-error [control]="contactForm.get('firstName')">
+      <p>Invalid first name, too long</p>
+    </app-control-error>
+  </div>
+
+  <!-- Email -->
+  <div class="field">
+    <label for="mailAddress" class="label"><strong>Email</strong></label>
+    <input
+      id="mailAddress"
+      type="email"
+      formControlName="mailAddress"
+      class="input"
+      autocomplete="email"
+      inputmode="email"
+      required
+      aria-required="true"
+      [attr.aria-invalid]="isInvalid('mailAddress')"
+      [attr.aria-describedby]="isInvalid('mailAddress') ? 'mailAddress-error' : null"
+    />
+    <app-control-error [control]="contactForm.get('mailAddress')">
+      <p> Merci d’indiquer un email valide.</p>
+    </app-control-error>
+  </div>
+
+  <!-- Message -->
+  <div class="field">
+    <label for="messageContent" class="label"><strong>Message</strong></label>
+    <textarea
+      id="messageContent"
+      formControlName="messageContent"
+      class="input input--textarea"
+      rows="4"
+      [attr.aria-invalid]="isInvalid('messageContent')"
+      [attr.aria-describedby]="isInvalid('messageContent') ? 'messageContent-error' : null"
+    ></textarea>
+    <app-control-error [control]="contactForm.get('messageContent')">
+      <p> Merci d’écrire un message (au moins 10 caractères).</p>
+    </app-control-error>
+  </div>
+
+  <app-button
+    size="md"
+    type="submit"
+    i18n="Send button|Send verbose to notify the action associated to the button@@sendButton"
+    aria-controls="form-contact"
+    aria-label="Envoyer"
+    [isDisabled]="contactForm.invalid"
+    class="submit"
+  >
+    Envoyer
+  </app-button>
+</form>

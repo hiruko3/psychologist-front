@@ -1,0 +1,141 @@
+/* ============================
+   Design Tokens (Angular SCSS)
+   File: src/styles/token.scss
+   ============================ */
+/* --------------------------------
+   1) CSS variables (runtime theme)
+   Use these in components with var(--token-name)
+   -------------------------------- */
+:root {
+
+  --color-primary: #A8C9BE;    /* Vert doux pastel pour boutons / liens */
+  --color-primary-600: #4F6F63; /* Vert plus soutenu pour titres ou hover */
+  --color-primary-700: #3F5B52; /* Vert profond pour accent ou texte important */
+  --color-primary-50: #E6F4F1;  /* Vert très clair pour arrière-plan */
+
+  --color-success: #2E7D32;
+  --color-danger: #C62828;
+  --color-warning: #B26A00;
+  --color-info: #2F6C8F;
+
+  /* ---- Base style ---- */
+  --color-bg: #F9F6F1;
+  --color-bg-50: #fdfcfa;
+  --color-text: var(--color-primary-700);
+  --color-text-paragraph: #000408;
+  --color-border: #ECE7E3;
+  --color-button: #608598;
+  /* ---- Typography ---- */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-md: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.375rem; /* 22px - section titles */
+  --text-2xl: 1.75rem; /* 28px */
+  --text-3xl: 2.25rem; /* 36px - hero title */
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.5;
+
+  /* ---- Spacing scale ---- */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-5: 1.25rem; /* 20 */
+  --space-6: 1.5rem; /* 24 */
+  --space-7: 2rem; /* 32 */
+  --space-8: 2.5rem; /* 40 */
+  --space-9: 3rem; /* 48 */
+  --space-10: 4rem; /* 64 */
+
+  /* ---- Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px; /* cards/buttons in the mockup */
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Breakpoints ---- */
+  --mobile-breakpoint: 480px;
+  --tablet-breakpoint: 760px;
+  --desktop-breakpoint: 1360px;
+
+    /* ---- Text ---- */
+  --fs-sm: var(--text-sm); /* 14px */
+  --fs-md: var(--text-md); /* 16px */
+  --fs-lg: var(--text-lg); /* 18px */
+  --fs-xl: var(--text-xl); /* 22px */
+  --fs-2xl: var(--text-2xl); /* 28px */
+  --fs-3xl: var(--text-3xl); /* 36px */
+
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 12px 28px rgba(16, 24, 40, 0.10);
+
+  /* ---- Elevation / Z ---- */
+  --z-nav: 1000;
+  --z-overlay: 1100;
+  --z-modal: 1200;
+
+  /* ---- Container ---- */
+  --container-max-width: 1280px;
+
+  /* ---- Card ---- */
+  --color-card: #FBF8F5;
+  --card-radius: 8px;
+  /* ---- Component tokens ---- */
+  /* Button (primary) */
+  --btn-bg: var(--color-button);
+  --btn-bg-hover: var(--color-primary-600);
+  --btn-bg-active: var(--color-primary-700);
+  --btn-text: #FFFFFF;
+  --btn-radius: var(--radius-md);
+  --btn-px: 1rem;
+  --btn-py: 0.6rem;
+  --btn-shadow: var(--shadow-sm);
+
+  /* ---- Form ---- */
+  --line: #d8cfc8;
+  --line-hover: #bfb5ae;
+}
+
+/* Scales as maps for utilities */
+$space: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.25rem,
+  6: 1.5rem,
+  7: 2rem,
+  8: 2.5rem,
+  9: 3rem,
+  10: 4rem
+);
+
+
+/* Utilities (spacing) */
+@each $k, $v in $space {
+  .mt-#{$k} {
+    margin-top: $v;
+  }
+  .mb-#{$k} {
+    margin-bottom: $v;
+  }
+  .pt-#{$k} {
+    padding-top: $v;
+  }
+  .pb-#{$k} {
+    padding-bottom: $v;
+  }
+  .gap-#{$k} {
+    gap: $v;
+  }
+}
