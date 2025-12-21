@@ -1,13 +1,18 @@
 @use "sass:color";
 @use "token";
 
-:root, html { font-size: 16px; }
+:root, html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body), serif;
   line-height: 1.5;
+  scroll-padding-top: 120px; /* Offset pour le header sticky (100px + marge) */
 }
 
 

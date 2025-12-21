@@ -1,15 +1,129 @@
+@use "token";
+
 :host {
   display: flex;
-  flex-direction: row;
   justify-content: center;
-  gap: var(--space-6);
-  margin: var(--space-9)
+  background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-50) 100%);
+  border-bottom: 1px solid var(--color-border);
 }
 
-@media (max-width: 480px) {
-  :host {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.contact-section {
+  width: 100%;
+  padding: var(--space-9) var(--space-6);
+}
+
+.contact-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: var(--space-9);
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 var(--space-4) 0;
+    letter-spacing: -0.02em;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--color-primary-700);
+      border-radius: 2px;
+    }
   }
 }
+
+.contact-subtitle {
+  font-size: var(--fs-md);
+  color: var(--color-text-paragraph);
+  opacity: 0.9;
+  margin: var(--space-5) 0 0 0;
+  line-height: 1.6;
+}
+
+.contact-content {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-9);
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Responsive - Tablette */
+@media (max-width: 900px) {
+  .contact-section {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .contact-header {
+    margin-bottom: var(--space-6);
+
+    h2 {
+      font-size: var(--fs-xl);
+
+      &::after {
+        bottom: -10px;
+        width: 50px;
+      }
+    }
+  }
+
+  .contact-subtitle {
+    font-size: var(--fs-sm);
+  }
+
+  .contact-content {
+    gap: var(--space-6);
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 600px) {
+  .contact-section {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .contact-header {
+    margin-bottom: var(--space-5);
+
+    h2 {
+      font-size: var(--fs-lg);
+
+      &::after {
+        bottom: -8px;
+        width: 40px;
+        height: 2px;
+      }
+    }
+  }
+
+  .contact-subtitle {
+    font-size: var(--fs-sm);
+    margin-top: var(--space-4);
+  }
+
+  .contact-content {
+    flex-direction: column;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  app-contact-form,
+  app-contact-details {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+

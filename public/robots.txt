@@ -1,0 +1,16 @@
+# robots.txt pour Cabinet de Psychologie
+# Indique aux robots des moteurs de recherche comment explorer le site
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://www.votre-domaine.fr/sitemap.xml
+
+# Disallow admin or private pages (à adapter selon votre structure)
+# Disallow: /admin/
+# Disallow: /private/
+
+# Crawl-delay (optionnel, en secondes)
+# Crawl-delay: 10
+

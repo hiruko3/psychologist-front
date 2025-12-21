@@ -1,26 +1,196 @@
+@use "token";
+
 :host {
-  background-color: var(--color-bg-50);
+  background: var(--color-bg);
   width: 100%;
   display: flex;
-  flex-direction: row;
+  justify-content: center;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .diploma-section {
-  color: var(--color-text-paragraph); /* Texte sombre */
-  text-align: center; /* Centrage du titre */
-  margin: 40px auto;
+  width: 100%;
+  padding: var(--space-9) var(--space-6);
+  display: flex;
+  justify-content: center;
 }
 
-.diploma-section strong {
-  display: block;
-  font-size: var(--fs-2xl); /* Taille du titre */
-  font-weight: normal; /* Pas trop gras */
-  margin-bottom: var(--space-5);
+.diploma-container {
+  max-width: 800px;
+  width: 100%;
 }
 
-.diploma-section ul {
-  list-style-type: disc; /* Puces classiques */
-  padding-left: var(--space-5);
-  text-align: left; /* L--color-bg-50iste alignée à gauche */
-  font-size:var(--fs-md);
+.diploma-header {
+  text-align: center;
+  margin-bottom: var(--space-9);
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+    letter-spacing: -0.02em;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--color-primary-700);
+      border-radius: 2px;
+    }
+  }
+}
+
+.diploma-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.diploma-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: white;
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-primary-700);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-left-color: var(--color-primary);
+  }
+}
+
+.diploma-marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary-700);
+  flex-shrink: 0;
+  margin-top: 8px;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-primary-700);
+    border-radius: 50%;
+    opacity: 0.3;
+  }
+}
+
+.diploma-text {
+  flex: 1;
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--color-text-paragraph);
+  font-weight: 400;
+}
+
+/* Responsive - Tablette */
+@media (max-width: 900px) {
+  .diploma-section {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .diploma-header {
+    margin-bottom: var(--space-6);
+
+    h2 {
+      font-size: var(--fs-xl);
+
+      &::after {
+        bottom: -10px;
+        width: 50px;
+      }
+    }
+  }
+
+  .diploma-item {
+    padding: var(--space-4);
+  }
+
+  .diploma-text {
+    font-size: var(--fs-sm);
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 600px) {
+  .diploma-section {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .diploma-header {
+    margin-bottom: var(--space-5);
+
+    h2 {
+      font-size: var(--fs-lg);
+
+      &::after {
+        bottom: -8px;
+        width: 40px;
+        height: 2px;
+      }
+    }
+  }
+
+  .diploma-list {
+    gap: var(--space-4);
+  }
+
+  .diploma-item {
+    padding: var(--space-4);
+    gap: var(--space-3);
+
+    &:hover {
+      transform: translateX(2px);
+    }
+  }
+
+  .diploma-marker {
+    width: 6px;
+    height: 6px;
+    margin-top: 6px;
+
+    &::after {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  .diploma-text {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+}
+
+/* Accessibilité - Respect des préférences de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .diploma-item {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
 }

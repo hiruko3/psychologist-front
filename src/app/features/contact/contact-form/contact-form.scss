@@ -1,19 +1,30 @@
+@use "token";
 
-/* Root design tokens: tune to match the brand of the practitioner */
 :host {
-  min-width: 480px;
+  flex: 1;
+  max-width: 600px;
+  min-width: 360px;
 }
 
 .contact-form {
-  background: var(--color-bg-50);
-  padding: 24px;
-  border-radius: var(--radius-sm);
+  background: white;
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
   color: var(--color-text-paragraph);
-  max-width: 680px;
-  margin: 0 auto;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border-left: 3px solid var(--color-primary-700);
+  transition: box-shadow 0.3s ease;
+
+  /* Ensure all children use border-box */
+  * {
+    box-sizing: border-box;
+  }
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
 }
 
-/* Hide native button if you rely on <app-button> */
 .submit--native {
   display: none;
 }
@@ -21,76 +32,104 @@
 .field {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 6px;
-  margin-bottom:16px;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
 }
 
 .label {
-  font-size: 0.9rem;
-  color: var(--color-text-paragraph);
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+  font-weight: 600;
+
+  strong {
+    font-weight: 600;
+  }
 }
 
-/* Minimal line input */
 .input {
   width: 100%;
-  border: none;
-  border-bottom: 2px solid var(--line);
-  padding: 10px 0 12px;
-  background: transparent;
-  color: var(--text);
-  font-size: 1rem;
-  outline: none; /* we’ll use focus-visible below */
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-50);
+  color: var(--color-text-paragraph);
+  font-size: var(--fs-md);
+  font-family: var(--font-body), serif;
+  outline: none;
+  transition: all 0.3s ease;
   -webkit-appearance: none;
   appearance: none;
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: var(--color-text-paragraph);
+    opacity: 0.5;
+  }
 }
 
-/* Textarea keeps same visual */
 .input--textarea {
   resize: vertical;
-  min-height: 96px;
-  line-height: 1.5;
+  min-height: 120px;
+  line-height: 1.6;
 }
 
-/* Hover & focus states */
 .input:hover {
-  border-bottom-color: var(--line-hover);
+  border-color: var(--color-primary);
+  background: white;
 }
 
 .input:focus-visible {
-  border-bottom-color: var(--color-info);
-  box-shadow: 0 2px 0 0 var(--color-info);
+  border-color: var(--color-primary-700);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(63, 91, 82, 0.1);
 }
 
-/* Invalid state */
 .input[aria-invalid="true"] {
-  border-bottom-color: var(--color-danger);
+  border-color: var(--color-danger);
+  background: rgba(198, 40, 40, 0.02);
 }
 
-
-
-/* App button styling hook (if you can style it via class) */
 .submit {
-  margin-top: 8px;
+  margin-top: var(--space-4);
+  width: 100%;
 }
 
-/* Optional: subtle rounded container shadow for depth */
-.contact-form {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-}
-
-/* Accessibility helpers */
 .visually-hidden {
   position: absolute !important;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0);
-  white-space: nowrap; border: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* Respect user motion preference */
-@media (prefers-reduced-motion: reduce) {
+/* Responsive - Mobile (< 600px) */
+@media (max-width: 600px) {
+  :host {
+    max-width: 100%;
+    min-width: 0; /* Allow shrinking below 360px if needed */
+    width: 100%;
+  }
+
+  .contact-form {
+    padding: var(--space-5);
+  }
+
+  .field {
+    margin-bottom: var(--space-4);
+  }
+
   .input {
+    font-size: var(--fs-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .contact-form {
     transition: none;
   }
 }

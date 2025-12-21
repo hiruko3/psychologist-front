@@ -15,30 +15,6 @@
   transform: translateY(-2px);
   transition: all 0.3s ease;
 }
-
-::ng-deep icon {
-  display: block;
-  margin-bottom: 1rem;
-  max-height: 90px;
-  max-width: 90px;
-}
-
-::ng-deep header {
-  display: block;
-  font-size: var(--fs-lg);
-  font-weight: 600;
-  color: #222;
-}
-
-::ng-deep body {
-  display: block;
-  font-size: 1rem;
-  font-weight: 400;
-  margin-top: 2rem;
-  color: #444;
-  line-height: 1.4;
-}
-
 .card-title {
   font-size: var(--fs-xl);
   color: var(--color-text-paragraph);
@@ -49,9 +25,5 @@
   :host {
     width: 100%;
     padding: 1rem;
-  }
-  ::ng-deep icon {
-    width: 40px;
-    height: 40px;
   }
 }

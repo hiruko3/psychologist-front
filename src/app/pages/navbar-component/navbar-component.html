@@ -17,6 +17,9 @@
     </button>
 
     <nav class="main-nav text-nav" [class.open]="menuOpen()" aria-label="Navigation principale" >
+      <a routerLink="/" fragment="about" (click)="closeMenu()"
+         i18n="About section name|About the practitioner@@aboutSection" aria-label="Aller vers la présentation du praticien">
+        À propos</a>
       <a routerLink="/" fragment="specialites" (click)="closeMenu()"
          i18n="Speciality section name|The speciality of the practitioner@@specialitySection" aria-label="Aller vers la spécialité du praticien" >
         Spécialités</a>

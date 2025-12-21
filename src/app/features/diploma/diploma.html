@@ -1,11 +1,18 @@
 <section class="diploma-section">
-  <strong i18n="Name ot the diploma section|The name of diploma section@@diplomaName"
+  <div class="diploma-container">
+    <header class="diploma-header">
+      <h2 i18n="Name ot the diploma section|The name of diploma section@@diplomaName"
           aria-label="Section concernant les diplômes">
-    Diplômes
-  </strong>
-  <ul>
-    @for(diploma of diplomas; track diploma) {
-      <li>{{diploma.description}}</li>
-    }
-  </ul>
+        Diplômes & Formation
+      </h2>
+    </header>
+    <ul class="diploma-list">
+      @for(diploma of diplomas; track diploma) {
+        <li class="diploma-item">
+          <span class="diploma-marker"></span>
+          <span class="diploma-text">{{diploma.description}}</span>
+        </li>
+      }
+    </ul>
+  </div>
 </section>

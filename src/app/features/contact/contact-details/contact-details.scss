@@ -1,0 +1,148 @@
+@use "token";
+
+:host {
+  flex: 0 0 auto;
+  max-width: 400px;
+}
+
+.contact-details {
+  background: white;
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border-left: 3px solid var(--color-primary-700);
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.details-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 var(--space-5) 0;
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.details-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.detail-item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-50);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: var(--color-bg);
+    transform: translateX(2px);
+  }
+}
+
+.detail-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-primary-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.detail-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-text {
+  font-size: var(--fs-sm);
+  color: var(--color-text-paragraph);
+  line-height: 1.5;
+}
+
+.detail-link {
+  font-size: var(--fs-sm);
+  color: var(--color-primary-700);
+  text-decoration: none;
+  line-height: 1.5;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 600px) {
+  :host {
+    max-width: 100%;
+  }
+
+  .contact-details {
+    padding: var(--space-5);
+  }
+
+  .details-title {
+    font-size: var(--fs-md);
+    margin-bottom: var(--space-4);
+  }
+
+  .details-list {
+    gap: var(--space-4);
+  }
+
+  .detail-item {
+    padding: var(--space-3);
+
+    &:hover {
+      transform: none;
+    }
+  }
+
+  .detail-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-details,
+  .detail-item {
+    transition: none;
+  }
+
+  .detail-item:hover {
+    transform: none;
+  }
+}
+

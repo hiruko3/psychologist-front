@@ -1,0 +1,121 @@
+@use "token";
+
+.legal-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-6);
+  background: var(--color-bg);
+  color: var(--color-text-paragraph);
+  line-height: 1.6;
+}
+
+.legal-header {
+  text-align: center;
+  margin-bottom: var(--space-9);
+  padding-bottom: var(--space-5);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.legal-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+}
+
+.legal-subtitle {
+  font-size: var(--fs-md);
+  color: var(--color-text-paragraph);
+  opacity: 0.8;
+}
+
+.legal-section {
+  margin-bottom: var(--space-9);
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    color: var(--color-text);
+    margin-bottom: var(--space-4);
+    font-weight: 600;
+  }
+
+  p {
+    font-size: var(--fs-md);
+    margin-bottom: var(--space-4);
+    color: var(--color-text-paragraph);
+
+    strong {
+      font-weight: 600;
+      color: var(--color-text);
+    }
+  }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+      color: var(--color-primary-700);
+    }
+  }
+}
+
+.legal-footer {
+  text-align: center;
+  padding-top: var(--space-6);
+  margin-top: var(--space-9);
+  border-top: 2px solid var(--color-border);
+
+  p {
+    font-size: var(--fs-sm);
+    color: var(--color-text-paragraph);
+    opacity: 0.7;
+    margin-bottom: var(--space-4);
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: var(--fs-md);
+    font-weight: 500;
+    padding: var(--space-3) var(--space-5);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: var(--color-primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .legal-container {
+    padding: var(--space-4);
+  }
+
+  .legal-title {
+    font-size: var(--fs-xl);
+  }
+
+  .legal-section {
+    margin-bottom: var(--space-6);
+
+    h2 {
+      font-size: var(--fs-lg);
+    }
+
+    p {
+      font-size: var(--fs-sm);
+    }
+  }
+}
+

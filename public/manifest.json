@@ -1,0 +1,29 @@
+{
+  "name": "Cabinet de Psychologie Merignac - Psychologue Servais Louis",
+  "short_name": "Psy Servais Louis",
+  "description": "Psychologue clinicienne diplômée. Accompagnement psychologique pour adultes, adolescents et enfants. Consultations en cabinet et en ligne.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9F6F1",
+  "theme_color": "#A8C9BE",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/psychologist.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/psychologist.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "medical", "lifestyle"],
+  "lang": "fr",
+  "dir": "ltr",
+  "scope": "/"
+}
+

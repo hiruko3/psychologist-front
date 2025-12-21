@@ -9,90 +9,62 @@
 :root {
 
   --color-primary: #A8C9BE;    /* Vert doux pastel pour boutons / liens */
-  --color-primary-600: #4F6F63; /* Vert plus soutenu pour titres ou hover */
+  --color-primary-500: #486c62;    /* Vert doux pastel pour boutons / liens */
   --color-primary-700: #3F5B52; /* Vert profond pour accent ou texte important */
-  --color-primary-50: #E6F4F1;  /* Vert très clair pour arrière-plan */
+  --color-primary-900: #293e37; /* Vert profond pour accent ou texte important */
 
-  --color-success: #2E7D32;
   --color-danger: #C62828;
-  --color-warning: #B26A00;
   --color-info: #2F6C8F;
 
   /* ---- Base style ---- */
   --color-bg: #F9F6F1;
   --color-bg-50: #fdfcfa;
   --color-text: var(--color-primary-700);
+  --color-text-navbar: var(--color-primary-900);
   --color-text-paragraph: #000408;
   --color-border: #ECE7E3;
-  --color-button: #608598;
   /* ---- Typography ---- */
   --font-display: 'Cormorant Garamond', serif;
   --font-body: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 
-  --text-xs: 0.75rem; /* 12px */
-  --text-sm: 0.875rem; /* 14px */
-  --text-md: 1rem; /* 16px */
-  --text-lg: 1.125rem; /* 18px */
-  --text-xl: 1.375rem; /* 22px - section titles */
-  --text-2xl: 1.75rem; /* 28px */
-  --text-3xl: 2.25rem; /* 36px - hero title */
-
-  --leading-tight: 1.15;
-  --leading-normal: 1.5;
 
   /* ---- Spacing scale ---- */
-  --space-0: 0;
-  --space-1: 0.25rem; /* 4 */
-  --space-2: 0.5rem; /* 8 */
   --space-3: 0.75rem; /* 12 */
   --space-4: 1rem; /* 16 */
   --space-5: 1.25rem; /* 20 */
   --space-6: 1.5rem; /* 24 */
-  --space-7: 2rem; /* 32 */
-  --space-8: 2.5rem; /* 40 */
   --space-9: 3rem; /* 48 */
-  --space-10: 4rem; /* 64 */
 
   /* ---- Radius ---- */
   --radius-sm: 6px;
   --radius-md: 10px; /* cards/buttons in the mockup */
-  --radius-lg: 16px;
-  --radius-pill: 999px;
 
-  /* ---- Breakpoints ---- */
-  --mobile-breakpoint: 480px;
-  --tablet-breakpoint: 760px;
-  --desktop-breakpoint: 1360px;
-
-    /* ---- Text ---- */
-  --fs-sm: var(--text-sm); /* 14px */
-  --fs-md: var(--text-md); /* 16px */
-  --fs-lg: var(--text-lg); /* 18px */
-  --fs-xl: var(--text-xl); /* 22px */
-  --fs-2xl: var(--text-2xl); /* 28px */
-  --fs-3xl: var(--text-3xl); /* 36px */
-
+  /* ---- Text sizes ---- */
+  --fs-sm: 0.875rem; /* 14px */
+  --fs-md: 1rem; /* 16px */
+  --fs-lg: 1.125rem; /* 18px */
+  --fs-xl: 1.375rem; /* 22px */
+  --fs-2xl: 1.75rem; /* 28px */
 
   /* ---- Shadows ---- */
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
-  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
-  --shadow-lg: 0 12px 28px rgba(16, 24, 40, 0.10);
 
   /* ---- Elevation / Z ---- */
   --z-nav: 1000;
-  --z-overlay: 1100;
-  --z-modal: 1200;
 
   /* ---- Container ---- */
   --container-max-width: 1280px;
+
+  /* ---- Header/Navigation ---- */
+  --header-height: 80px;
+  --header-scroll-offset: 100px; /* header height + margin for scroll offset */
 
   /* ---- Card ---- */
   --color-card: #FBF8F5;
   --card-radius: 8px;
   /* ---- Component tokens ---- */
   /* Button (primary) */
-  --btn-bg: var(--color-button);
-  --btn-bg-hover: var(--color-primary-600);
+  --btn-bg-hover: var(--color-primary-500);
   --btn-bg-active: var(--color-primary-700);
   --btn-text: #FFFFFF;
   --btn-radius: var(--radius-md);
