@@ -1,16 +1,24 @@
 <section class="about-container">
-<!--  <div class="img-container">-->
-<!--    <img ngSrc="icons/photo.png" alt="Portrait de Louise Servais, Psychologue clinicienne" width="380" height="370">-->
-<!--  </div>-->
+  <!--  <div class="img-container">-->
+  <!--    <img ngSrc="icons/photo.png" alt="Portrait de Louise Servais, Psychologue clinicienne" width="380" height="370">-->
+  <!--  </div>-->
   <article class="description-container">
-<!--    <h1 class="text-basic">Louise Servais</h1>-->
+    <!--    <h1 class="text-basic">Louise Servais</h1>-->
     <h2 class="text-basic">Psychologue Clinicienne</h2>
     <p>
-      Diplômée en psychologie clinique, j'accompagne les adultes, adolescents et enfants dans leur cheminement personnel.
-      Mon approche thérapeutique s'appuie sur l'écoute, la bienveillance et le respect de votre rythme.
-      Ensemble, nous travaillerons à comprendre vos difficultés et à développer vos ressources pour retrouver un équilibre durable.
+      Psychologue clinicienne, j’accompagne <b>les enfants, les adolescents et les adultes</b> avec une approche
+      intégrative et
+      scientifique. L’objectif est d’offrir un espace où chacun peut se sentir entendu, sécurisé et respecté dans sa
+      singularité. L'accompagnement se fait en fonction des <b>besoins, du rythme et de la sensibilité de chaque personne</b>,
+      afin de proposer un suivi réellement personnalisé. Une attention particulière est portée à l’expérience
+      émotionnelle, au fonctionnement cognitif, au corps, aux relations, à l’environnement et au parcours de vie.
+      Lorsque cela résonne pour la personne, les aspects spirituels peuvent également être intégrés, pour soutenir une
+      recherche de sens, d’alignement intérieur et de cohérence personnelle.
+      <br/>
+      L’accompagnement se fonde sur une ouverture d’esprit sincère, accueillant les différents vécus, sensibilités,
+      valeurs et représentations de chacun.
     </p>
-    <app-button [size]="'lg'" aria-label="Prendre rendez-vous avec la psychologue">
+    <app-button [size]="'lg'" aria-label="Prendre rendez-vous avec la psychologue" (click)="goToDoctoLibSite()">
       Prendre Rendez-vous
     </app-button>
   </article>

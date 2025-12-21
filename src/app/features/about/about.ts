@@ -13,5 +13,14 @@ import {NgOptimizedImage} from '@angular/common';
 })
 export class About {
 
+  /**
+   * Redirect to the doctolib webSite URI
+   */
+  goToDoctoLibSite() {
+    window.open(
+      'https://www.doctolib.fr/psychologue/merignac/louise-servais',
+      '_blank' // <- This is what makes it open in a new window.
+    );
+  }
 
 }
