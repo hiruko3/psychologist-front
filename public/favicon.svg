@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="faviconTitle">
+  <title id="faviconTitle">Psychologue</title>
+  <rect width="32" height="32" rx="8" fill="#3F5B52"/>
+  <g fill="none" stroke="#F9F6F1" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 7.2v17.6"/>
+    <path d="M16 11.4C13.6 7.6 8.2 8.2 7.2 12.8"/>
+    <path d="M16 11.4C18.4 7.6 23.8 8.2 24.8 12.8"/>
+  </g>
+</svg>
+

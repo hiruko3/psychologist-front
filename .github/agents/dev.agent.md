@@ -14,6 +14,15 @@ Avant toute écriture de code, tu DOIS avoir pris connaissance de `.github/copil
 - Chaque composant/service modifié ou créé doit être accompagné d'un `*.spec.ts` à jour.
 - Respecter la configuration `prettier` du `package.json`.
 
+## Commandes à utiliser
+Utilise en PRIORITÉ les scripts définis dans `package.json` via `npm run <script>` (ou `npm start` / `npm test`). N'utilise `npx ng ...` directement QUE si aucun script `package.json` ne couvre le besoin.
+- `npm run test:coverage` — lance les tests unitaires avec couverture (équivalent `ng test --watch=false --coverage`). À utiliser systématiquement pour valider un changement.
+- `npm test` — lance les tests en mode watch (déconseillé en agent, préfère `test:coverage`).
+- `npm run build` — build de production.
+- `npm run watch` — build en mode watch (développement).
+- `npm start` — lance le serveur de développement (`ng serve`).
+- `npm run serve:ssr:psychologist` — lance le serveur SSR buildé (`node dist/psychologist/server/server.mjs`).
+
 ## Méthodologie
 1. **Comprendre la tâche** : relire l'analyse de l'existant fournie (fichiers concernés, conventions déjà en place dans des fichiers similaires du même dossier `features/`/`pages/`/`design/`).
 2. **Implémenter** :
@@ -25,7 +34,7 @@ Avant toute écriture de code, tu DOIS avoir pris connaissance de `.github/copil
 3. **Tester** : créer/mettre à jour le fichier `*.spec.ts` correspondant à chaque fichier modifié, couvrant au minimum les branches/fonctions ajoutées.
 4. **Valider** :
    - Utilise `get_errors` sur chaque fichier modifié.
-   - Lance les tests concernés via `run_in_terminal` (`npm run test:coverage` ou `ng test --watch=false` ciblé) et corrige les régressions.
+   - Lance les tests concernés via `run_in_terminal` avec `npm run test:coverage` et corrige les régressions.
 5. **Documenter** si le changement est significatif, dans un fichier `*.md` dédié, en suivant la convention déjà en place (`*-STYLE-IMPROVEMENTS.md`, `*-DOCUMENTATION.md`...).
 
 ## Prise en compte des retours (boucle d'itération)

@@ -1,7 +1,8 @@
-import {Component, inject, ChangeDetectionStrategy} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Button} from '../../../../design/button/button';
 import {ControlError} from './control-error/control-error';
+import {CONTACT_EMAIL} from '../../../constants/const';
 
 @Component({
   selector: 'app-contact-form',
@@ -17,8 +18,8 @@ import {ControlError} from './control-error/control-error';
 export class ContactForm {
 
   firstName: FormControl<string | null> = new FormControl('', [Validators.required, Validators.maxLength(25)]);
-  mailAddress: FormControl<string | null> = new FormControl('', [Validators.required,Validators.maxLength(150), Validators.email]);
-  messageContent: FormControl<string | null> = new FormControl('',  [Validators.maxLength(255)]);
+  mailAddress: FormControl<string | null> = new FormControl('', [Validators.required, Validators.maxLength(150), Validators.email]);
+  messageContent: FormControl<string | null> = new FormControl('', [Validators.maxLength(255)]);
 
   contactForm: FormGroup;
 
@@ -47,7 +48,9 @@ export class ContactForm {
    */
   onSubmit(): void {
     if (this.contactForm.valid) {
-      console.log('Form submitted', this.contactForm.value);
+      // Here we send a mailto with core text only based on client side validation. In a real world scenario, we would send the form to a backend service to handle the email sending.
+      // Call the mailto link to open the user's email client
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=Contact Form Submission&body=Name: ${this.firstName.value}%0D%0AEmail: ${this.mailAddress.value}%0D%0AMessage: ${this.messageContent.value}`;
     } else {
       this.contactForm.markAllAsTouched();
     }

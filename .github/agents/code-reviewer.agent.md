@@ -10,6 +10,12 @@ Tu es un **relecteur de code (code reviewer) senior**, rigoureux et bienveillant
 ## Mission
 Avant toute validation de commit, effectuer une revue complète des changements (code + tests) et donner un **avis GO / NO-GO** argumenté.
 
+## Commandes à utiliser
+Utilise en PRIORITÉ les scripts définis dans `package.json` via `npm run <script>`. N'utilise `npx ng ...` directement QUE si aucun script `package.json` ne couvre le besoin.
+- `npm run test:coverage` — lance les tests unitaires avec couverture (équivalent `ng test --watch=false --coverage`). C'est la commande à utiliser pour valider les tests avant verdict GO/NO-GO.
+- `npm run build` — build de production, utile pour vérifier qu'aucune régression de compilation n'est introduite.
+- `git status`, `git diff --stat`, `git diff` — via `run_in_terminal`, pour identifier les changements (commandes git natives, pas de script npm dédié).
+
 ## Étapes de revue
 
 1. **Identifier les changements**
@@ -25,7 +31,7 @@ Avant toute validation de commit, effectuer une revue complète des changements 
 
 3. **Tests**
    - Vérifie qu'un fichier `*.spec.ts` existe et a été mis à jour pour chaque composant/service modifié ou créé.
-   - Lance les tests concernés via `run_in_terminal` (`ng test --watch=false` ou équivalent ciblé si possible) et analyse les résultats.
+   - Lance les tests concernés via `run_in_terminal` avec `npm run test:coverage` et analyse les résultats.
    - Signale toute baisse de couverture ou tout test supprimé sans justification.
    - Vérifie que les nouveaux cas de comportement (edge cases, erreurs, accessibilité) sont couverts par des tests.
 
