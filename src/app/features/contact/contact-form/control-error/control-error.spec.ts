@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormControl, Validators } from '@angular/forms';
 
 import { ControlError } from './control-error';
 
@@ -14,10 +15,37 @@ describe('ControlError', () => {
 
     fixture = TestBed.createComponent(ControlError);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('control', new FormControl('', Validators.required));
     fixture.detectChanges();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should return false for a null control', () => {
+    expect(component.isInvalid(null)).toBeFalse();
+  });
+
+  it('should return false for a valid control', () => {
+    const control = new FormControl('value', Validators.required);
+    expect(component.isInvalid(control)).toBeFalse();
+  });
+
+  it('should return false for an invalid but untouched/pristine control', () => {
+    const control = new FormControl('', Validators.required);
+    expect(component.isInvalid(control)).toBeFalse();
+  });
+
+  it('should return true for an invalid control marked as dirty', () => {
+    const control = new FormControl('', Validators.required);
+    control.markAsDirty();
+    expect(component.isInvalid(control)).toBeTrue();
+  });
+
+  it('should return true for an invalid control marked as touched', () => {
+    const control = new FormControl('', Validators.required);
+    control.markAsTouched();
+    expect(component.isInvalid(control)).toBeTrue();
   });
 });

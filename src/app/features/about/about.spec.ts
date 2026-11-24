@@ -20,4 +20,15 @@ describe('About', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should open the Doctolib page in a new tab', () => {
+    spyOn(window, 'open');
+
+    component.goToDoctoLibSite();
+
+    expect(window.open).toHaveBeenCalledWith(
+      'https://www.doctolib.fr/psychologue/merignac/louise-servais',
+      '_blank',
+    );
+  });
 });
