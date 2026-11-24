@@ -5,7 +5,7 @@ import {AbstractControl} from '@angular/forms';
   selector: 'app-control-error',
   imports: [],
   templateUrl: './control-error.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './control-error.scss'
 })
 export class ControlError {

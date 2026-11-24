@@ -5,7 +5,7 @@ import {ButtonSize, ButtonVariant} from '../../app/model/internal-types';
   selector: 'app-button',
   imports: [],
   templateUrl: './button.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './button.scss'
 })
 export class Button {

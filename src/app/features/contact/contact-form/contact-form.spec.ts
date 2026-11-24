@@ -58,15 +58,29 @@ describe('ContactForm', () => {
   });
 
   describe('onSubmit', () => {
-    it('should log the form value when the form is valid', () => {
-      const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+    it('should open a mailto link with the form data when the form is valid', () => {
+      const originalLocation = window.location;
+      // jsdom throws "Not implemented: navigation" if we let the real setter run,
+      // so we replace window.location with a writable stub for this test.
+      Object.defineProperty(window, 'location', {
+        configurable: true,
+        value: { ...originalLocation, href: '' },
+      });
+
       component.firstName.setValue('John');
       component.mailAddress.setValue('john@example.com');
+      component.messageContent.setValue('Hello there');
 
       component.onSubmit();
 
-      expect(consoleSpy).toHaveBeenCalledWith('Form submitted', component.contactForm.value);
-      consoleSpy.mockRestore();
+      expect(window.location.href).toBe(
+        'mailto:louise.servais@gmail.com?subject=Contact Form Submission&body=Name: John%0D%0AEmail: john@example.com%0D%0AMessage: Hello there',
+      );
+
+      Object.defineProperty(window, 'location', {
+        configurable: true,
+        value: originalLocation,
+      });
     });
 
     it('should mark all controls as touched when the form is invalid', () => {

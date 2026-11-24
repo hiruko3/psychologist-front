@@ -8,7 +8,7 @@ import {ScrollOffsetService} from './services/scroll-offset.service';
   selector: 'app-root',
   imports: [RouterOutlet, NavbarComponent, Footer],
   templateUrl: './app.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './app.scss'
 })
 export class App implements OnInit {

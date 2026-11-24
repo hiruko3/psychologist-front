@@ -12,14 +12,14 @@ import {CONTACT_EMAIL} from '../../../constants/const';
     ControlError
   ],
   templateUrl: './contact-form.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './contact-form.scss'
 })
 export class ContactForm {
 
-  firstName: FormControl<string | null> = new FormControl('', [Validators.required, Validators.maxLength(25)]);
-  mailAddress: FormControl<string | null> = new FormControl('', [Validators.required, Validators.maxLength(150), Validators.email]);
-  messageContent: FormControl<string | null> = new FormControl('', [Validators.maxLength(255)]);
+  firstName: FormControl<string | null> = new FormControl<string | null>('', [Validators.required, Validators.maxLength(25)]);
+  mailAddress: FormControl<string | null> = new FormControl<string | null>('', [Validators.required, Validators.maxLength(150), Validators.email]);
+  messageContent: FormControl<string | null> = new FormControl<string | null>('', [Validators.maxLength(255)]);
 
   contactForm: FormGroup;
 

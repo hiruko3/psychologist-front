@@ -9,7 +9,7 @@ import {ContactDetails} from './contact-details/contact-details';
     ContactDetails
   ],
   templateUrl: './contact.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './contact.scss'
 })
 export class Contact {

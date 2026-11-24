@@ -5,7 +5,7 @@ import {CONTACT_EMAIL} from '../../../constants/const';
   selector: 'app-contact-details',
   imports: [],
   templateUrl: './contact-details.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './contact-details.scss'
 })
 export class ContactDetails {

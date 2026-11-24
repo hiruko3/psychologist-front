@@ -9,7 +9,7 @@ import {SpecialityService} from '../../service/speciality-service';
     Card
   ],
   templateUrl: './speciality.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './speciality.scss'
 })
 export class Speciality implements OnInit {

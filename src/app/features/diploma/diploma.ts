@@ -6,7 +6,7 @@ import {DiplomaElement} from '../../model/diploma-model';
   selector: 'app-diploma',
   imports: [],
   templateUrl: './diploma.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './diploma.scss'
 })
 export class Diploma implements OnInit {
