@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
 import {NavbarComponent} from './pages/navbar-component/navbar-component';
 import {Footer} from './pages/footer/footer';
@@ -8,6 +8,7 @@ import {ScrollOffsetService} from './services/scroll-offset.service';
   selector: 'app-root',
   imports: [RouterOutlet, NavbarComponent, Footer],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss'
 })
 export class App implements OnInit {

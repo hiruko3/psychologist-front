@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {DiplomaService} from '../../service/diploma-service';
 import {DiplomaElement} from '../../model/diploma-model';
 
@@ -6,6 +6,7 @@ import {DiplomaElement} from '../../model/diploma-model';
   selector: 'app-diploma',
   imports: [],
   templateUrl: './diploma.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './diploma.scss'
 })
 export class Diploma implements OnInit {

@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, ChangeDetectionStrategy} from '@angular/core';
 import {About} from '../../features/about/about';
 import {Diploma} from '../../features/diploma/diploma';
 import {Speciality} from '../../features/speciality/speciality';
@@ -13,6 +13,7 @@ import {Contact} from '../../features/contact/contact';
     Contact
   ],
   templateUrl: './home.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.css'
 })
 export class Home {

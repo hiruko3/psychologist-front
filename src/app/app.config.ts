@@ -3,13 +3,13 @@ import {provideRouter, withComponentInputBinding, withInMemoryScrolling} from '@
 
 import {routes} from './app.routes';
 import {provideClientHydration, withIncrementalHydration} from '@angular/platform-browser';
-import {provideHttpClient} from '@angular/common/http';
+import {provideHttpClient, withXhr} from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     provideRouter(
       routes,
       withComponentInputBinding(),

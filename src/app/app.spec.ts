@@ -20,7 +20,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
     const scrollService = (app as unknown as { scrollOffsetService: { initScrollHandling: () => void } })['scrollOffsetService'];
-    spyOn(scrollService, 'initScrollHandling');
+    vi.spyOn(scrollService, 'initScrollHandling');
     app.ngOnInit();
     expect(scrollService.initScrollHandling).toHaveBeenCalled();
   });

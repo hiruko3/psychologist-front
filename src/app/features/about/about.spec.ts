@@ -22,7 +22,7 @@ describe('About', () => {
   });
 
   it('should open the Doctolib page in a new tab', () => {
-    spyOn(window, 'open');
+    vi.spyOn(window, 'open').mockImplementation(() => null);
 
     component.goToDoctoLibSite();
 

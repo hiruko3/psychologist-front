@@ -24,33 +24,52 @@ describe('NavbarComponent', () => {
   });
 
   it('should be closed by default', () => {
-    expect(component.menuOpen()).toBeFalse();
+    expect(component.menuOpen()).toBe(false);
   });
 
   it('should toggle the menu open and closed', () => {
     component.toggleMenu();
-    expect(component.menuOpen()).toBeTrue();
+    expect(component.menuOpen()).toBe(true);
 
     component.toggleMenu();
-    expect(component.menuOpen()).toBeFalse();
+    expect(component.menuOpen()).toBe(false);
   });
 
   it('should close the menu', () => {
     component.toggleMenu();
-    expect(component.menuOpen()).toBeTrue();
+    expect(component.menuOpen()).toBe(true);
 
     component.closeMenu();
-    expect(component.menuOpen()).toBeFalse();
+    expect(component.menuOpen()).toBe(false);
   });
 
   it('should set scrolled to true when the window is scrolled past the threshold', () => {
-    expect(component.scrolled()).toBeFalse();
+    expect(component.scrolled()).toBe(false);
 
     Object.defineProperty(window, 'scrollY', { value: 50, configurable: true });
     window.dispatchEvent(new Event('scroll'));
 
-    expect(component.scrolled()).toBeTrue();
+    expect(component.scrolled()).toBe(true);
 
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+  });
+
+  it('should keep scrolled to false when the scroll position is at or below the threshold', () => {
+    expect(component.scrolled()).toBe(false);
+
+    Object.defineProperty(window, 'scrollY', { value: 4, configurable: true });
+    window.dispatchEvent(new Event('scroll'));
+
+    expect(component.scrolled()).toBe(false);
+
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+  });
+
+  it('should not attach a scroll listener when window is undefined (SSR)', () => {
+    vi.stubGlobal('window', undefined);
+
+    expect(() => new NavbarComponent()).not.toThrow();
+
+    vi.unstubAllGlobals();
   });
 });

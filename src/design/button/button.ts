@@ -1,10 +1,11 @@
-import {Component, input, InputSignal} from '@angular/core';
+import {Component, input, InputSignal, ChangeDetectionStrategy} from '@angular/core';
 import {ButtonSize, ButtonVariant} from '../../app/model/internal-types';
 
 @Component({
   selector: 'app-button',
   imports: [],
   templateUrl: './button.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './button.scss'
 })
 export class Button {

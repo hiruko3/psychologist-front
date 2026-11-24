@@ -24,28 +24,28 @@ describe('ControlError', () => {
   });
 
   it('should return false for a null control', () => {
-    expect(component.isInvalid(null)).toBeFalse();
+    expect(component.isInvalid(null)).toBe(false);
   });
 
   it('should return false for a valid control', () => {
     const control = new FormControl('value', Validators.required);
-    expect(component.isInvalid(control)).toBeFalse();
+    expect(component.isInvalid(control)).toBe(false);
   });
 
   it('should return false for an invalid but untouched/pristine control', () => {
     const control = new FormControl('', Validators.required);
-    expect(component.isInvalid(control)).toBeFalse();
+    expect(component.isInvalid(control)).toBe(false);
   });
 
   it('should return true for an invalid control marked as dirty', () => {
     const control = new FormControl('', Validators.required);
     control.markAsDirty();
-    expect(component.isInvalid(control)).toBeTrue();
+    expect(component.isInvalid(control)).toBe(true);
   });
 
   it('should return true for an invalid control marked as touched', () => {
     const control = new FormControl('', Validators.required);
     control.markAsTouched();
-    expect(component.isInvalid(control)).toBeTrue();
+    expect(component.isInvalid(control)).toBe(true);
   });
 });

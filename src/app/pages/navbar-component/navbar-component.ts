@@ -1,4 +1,4 @@
-import {Component, signal, WritableSignal} from '@angular/core';
+import {Component, signal, WritableSignal, ChangeDetectionStrategy} from '@angular/core';
 import {RouterLink} from '@angular/router';
 
 @Component({
@@ -7,6 +7,7 @@ import {RouterLink} from '@angular/router';
     RouterLink
   ],
   templateUrl: './navbar-component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar-component.scss'
 })
 export class NavbarComponent {

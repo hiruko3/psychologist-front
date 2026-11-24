@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, ChangeDetectionStrategy} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Button} from '../../../../design/button/button';
 import {ControlError} from './control-error/control-error';
@@ -11,6 +11,7 @@ import {ControlError} from './control-error/control-error';
     ControlError
   ],
   templateUrl: './contact-form.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './contact-form.scss'
 })
 export class ContactForm {

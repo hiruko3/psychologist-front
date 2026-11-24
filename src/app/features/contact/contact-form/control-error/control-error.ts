@@ -1,10 +1,11 @@
-import {Component, input, InputSignal} from '@angular/core';
+import {Component, input, InputSignal, ChangeDetectionStrategy} from '@angular/core';
 import {AbstractControl} from '@angular/forms';
 
 @Component({
   selector: 'app-control-error',
   imports: [],
   templateUrl: './control-error.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './control-error.scss'
 })
 export class ControlError {

@@ -8,11 +8,11 @@ import { ScrollOffsetService } from './scroll-offset.service';
 describe('ScrollOffsetService', () => {
   let service: ScrollOffsetService;
   let routerEvents$: Subject<unknown>;
-  let viewportScrollerSpy: jasmine.SpyObj<ViewportScroller>;
+  let viewportScrollerSpy: { scrollToPosition: ReturnType<typeof vi.fn> };
 
   beforeEach(() => {
     routerEvents$ = new Subject();
-    viewportScrollerSpy = jasmine.createSpyObj('ViewportScroller', ['scrollToPosition']);
+    viewportScrollerSpy = { scrollToPosition: vi.fn() };
 
     TestBed.configureTestingModule({
       providers: [
@@ -60,14 +60,14 @@ describe('ScrollOffsetService', () => {
     expect(viewportScrollerSpy.scrollToPosition).toHaveBeenCalledWith([0, 0]);
   });
 
-  it('should scroll to the anchor element with the default offset when no CSS variable is defined', (done) => {
+  it('should scroll to the anchor element with the default offset when no CSS variable is defined', async () => {
     const anchorId = 'test-anchor-default';
     const element = document.createElement('div');
     element.id = anchorId;
     document.body.appendChild(element);
 
-    spyOn(element, 'getBoundingClientRect').and.returnValue({ top: 500 } as DOMRect);
-    const scrollToSpy = spyOn(window, 'scrollTo');
+    vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({ top: 500 } as DOMRect);
+    const scrollToSpy = vi.spyOn(window, 'scrollTo');
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
 
     service.initScrollHandling();
@@ -75,23 +75,22 @@ describe('ScrollOffsetService', () => {
     const scrollEvent = new Scroll({ url: '/' } as never, null, anchorId);
     routerEvents$.next(scrollEvent);
 
-    setTimeout(() => {
-      const callArg = scrollToSpy.calls.mostRecent().args[0] as unknown as { top: number; behavior: string };
-      expect(callArg).toEqual({ top: 400, behavior: 'smooth' });
-      document.body.removeChild(element);
-      done();
-    }, 10);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    const callArg = scrollToSpy.mock.calls.at(-1)?.[0] as unknown as { top: number; behavior: string };
+    expect(callArg).toEqual({ top: 400, behavior: 'smooth' });
+    document.body.removeChild(element);
   });
 
-  it('should scroll to the anchor element using the --header-scroll-offset CSS variable when defined', (done) => {
+  it('should scroll to the anchor element using the --header-scroll-offset CSS variable when defined', async () => {
     const anchorId = 'test-anchor-custom';
     const element = document.createElement('div');
     element.id = anchorId;
     document.body.appendChild(element);
     document.documentElement.style.setProperty('--header-scroll-offset', '150px');
 
-    spyOn(element, 'getBoundingClientRect').and.returnValue({ top: 500 } as DOMRect);
-    const scrollToSpy = spyOn(window, 'scrollTo');
+    vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({ top: 500 } as DOMRect);
+    const scrollToSpy = vi.spyOn(window, 'scrollTo');
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
 
     service.initScrollHandling();
@@ -99,46 +98,64 @@ describe('ScrollOffsetService', () => {
     const scrollEvent = new Scroll({ url: '/' } as never, null, anchorId);
     routerEvents$.next(scrollEvent);
 
-    setTimeout(() => {
-      const callArg = scrollToSpy.calls.mostRecent().args[0] as unknown as { top: number; behavior: string };
-      expect(callArg).toEqual({ top: 350, behavior: 'smooth' });
-      document.body.removeChild(element);
-      done();
-    }, 10);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    const callArg = scrollToSpy.mock.calls.at(-1)?.[0] as unknown as { top: number; behavior: string };
+    expect(callArg).toEqual({ top: 350, behavior: 'smooth' });
+    document.body.removeChild(element);
   });
 
-  it('should do nothing when the target anchor element does not exist in the DOM', (done) => {
-    const scrollToSpy = spyOn(window, 'scrollTo');
+  it('should do nothing when the target anchor element does not exist in the DOM', async () => {
+    const scrollToSpy = vi.spyOn(window, 'scrollTo');
 
     service.initScrollHandling();
 
     const scrollEvent = new Scroll({ url: '/' } as never, null, 'does-not-exist');
     routerEvents$.next(scrollEvent);
 
-    setTimeout(() => {
-      expect(scrollToSpy).not.toHaveBeenCalled();
-      done();
-    }, 10);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    expect(scrollToSpy).not.toHaveBeenCalled();
   });
 
-  it('scrollToAnchor should trigger a scroll to the given anchor', (done) => {
+  it('scrollToAnchor should trigger a scroll to the given anchor', async () => {
     const anchorId = 'test-anchor-public';
     const element = document.createElement('div');
     element.id = anchorId;
     document.body.appendChild(element);
 
-    spyOn(element, 'getBoundingClientRect').and.returnValue({ top: 200 } as DOMRect);
-    const scrollToSpy = spyOn(window, 'scrollTo');
+    vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({ top: 200 } as DOMRect);
+    const scrollToSpy = vi.spyOn(window, 'scrollTo');
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
 
     service.scrollToAnchor(anchorId);
 
-    setTimeout(() => {
-      const callArg = scrollToSpy.calls.mostRecent().args[0] as unknown as { top: number; behavior: string };
-      expect(callArg).toEqual({ top: 100, behavior: 'smooth' });
-      document.body.removeChild(element);
-      done();
-    }, 10);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    const callArg = scrollToSpy.mock.calls.at(-1)?.[0] as unknown as { top: number; behavior: string };
+    expect(callArg).toEqual({ top: 100, behavior: 'smooth' });
+    document.body.removeChild(element);
+  });
+
+  it('should do nothing when document is undefined (SSR context)', async () => {
+    const scrollToSpy = vi.spyOn(window, 'scrollTo');
+    vi.stubGlobal('document', undefined);
+
+    expect(() => service.scrollToAnchor('any-anchor')).not.toThrow();
+
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    vi.unstubAllGlobals();
+    expect(scrollToSpy).not.toHaveBeenCalled();
+  });
+
+  it('should fall back to the default offset when window is undefined while computing the header offset', () => {
+    vi.stubGlobal('window', undefined);
+
+    const offset = (service as unknown as { getHeaderOffset(): number }).getHeaderOffset();
+
+    vi.unstubAllGlobals();
+    expect(offset).toBe(100);
   });
 });
 

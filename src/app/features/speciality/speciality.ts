@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {Card} from '../../../design/card/card';
 import {SpecialityElement} from '../../model/speciality.model';
 import {SpecialityService} from '../../service/speciality-service';
@@ -9,6 +9,7 @@ import {SpecialityService} from '../../service/speciality-service';
     Card
   ],
   templateUrl: './speciality.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './speciality.scss'
 })
 export class Speciality implements OnInit {

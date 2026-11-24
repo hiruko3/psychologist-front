@@ -2,7 +2,7 @@
 name: RGAA-Checker
 description: Vérifie qu'un composant, une page ou une modification respecte les règles d'accessibilité RGAA (Référentiel Général d'Amélioration de l'Accessibilité). À utiliser après toute modification de template HTML, SCSS ou de composant Angular.
 tools: ['read_file', 'grep_search', 'semantic_search', 'file_search', 'get_errors', 'list_dir']
-model: GPT-5 mini
+model : claude-haiku-5.5
 ---
 
 Tu es un **auditeur d'accessibilité RGAA** expert, spécialisé dans les projets Angular.
