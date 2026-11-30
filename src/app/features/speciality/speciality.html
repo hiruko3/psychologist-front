@@ -1,10 +1,18 @@
-@for (speciality of specialities; track speciality) {
-  <app-card>
-    <div icon>
-      <img [src]="speciality.icon" alt="{{speciality.header}}" fill/>
+<section class="speciality-section">
+  <div class="speciality-container">
+    <header class="speciality-header">
+      <h2 aria-label="Section des spécialités et accompagnements proposés">Spécialités & Accompagnements</h2>
+    </header>
+    <div class="speciality-grid">
+      @for (speciality of specialities; track speciality) {
+        <app-card>
+          <div icon class="speciality-icon">
+            <img [src]="speciality.icon" alt="" aria-hidden="true" width="32" height="32"/>
+          </div>
+          <div header>{{ speciality.header }}</div>
+          <div body>{{ speciality.body }}</div>
+        </app-card>
+      }
     </div>
-    <div header>{{ speciality.header }}</div>
-    <div body>{{ speciality.body }}</div>
-  </app-card>
-
-}
+  </div>
+</section>

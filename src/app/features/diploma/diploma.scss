@@ -58,20 +58,35 @@
 }
 
 .diploma-item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-  padding: var(--space-5);
   background: white;
   border-radius: var(--radius-md);
   border-left: 3px solid var(--color-primary-700);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.diploma-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
 
   &:hover {
-    transform: translateX(4px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    border-left-color: var(--color-primary);
+    background-color: color-mix(in srgb, var(--color-primary) 8%, white);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-700);
+    outline-offset: -2px;
+    background-color: color-mix(in srgb, var(--color-primary) 8%, white);
   }
 }
 
@@ -106,6 +121,30 @@
   font-weight: 400;
 }
 
+.diploma-chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--color-primary-700);
+  border-bottom: 2px solid var(--color-primary-700);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  margin-left: var(--space-3);
+}
+
+details[open] .diploma-chevron {
+  transform: rotate(-135deg);
+}
+
+.diploma-detail-content {
+  margin: 0;
+  padding: 0 var(--space-5) var(--space-5) calc(var(--space-5) + var(--space-4) + 8px);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--color-text-paragraph);
+  opacity: 0.85;
+}
+
 /* Responsive - Tablette */
 @media (max-width: 900px) {
   .diploma-section {
@@ -125,12 +164,16 @@
     }
   }
 
-  .diploma-item {
+  .diploma-summary {
     padding: var(--space-4);
   }
 
   .diploma-text {
     font-size: var(--fs-sm);
+  }
+
+  .diploma-detail-content {
+    padding-left: calc(var(--space-4) + var(--space-4) + 8px);
   }
 }
 
@@ -158,13 +201,9 @@
     gap: var(--space-4);
   }
 
-  .diploma-item {
+  .diploma-summary {
     padding: var(--space-4);
     gap: var(--space-3);
-
-    &:hover {
-      transform: translateX(2px);
-    }
   }
 
   .diploma-marker {
@@ -182,15 +221,17 @@
     font-size: var(--fs-sm);
     line-height: 1.5;
   }
+
+  .diploma-detail-content {
+    font-size: var(--fs-sm);
+    padding-left: calc(var(--space-3) + var(--space-4));
+  }
 }
 
 /* Accessibilité - Respect des préférences de mouvement */
 @media (prefers-reduced-motion: reduce) {
-  .diploma-item {
+  .diploma-chevron,
+  .diploma-summary {
     transition: none;
-
-    &:hover {
-      transform: none;
-    }
   }
 }

@@ -1,17 +1,128 @@
+@use "token";
+
 :host {
+  background: var(--color-bg);
+  width: 100%;
   display: flex;
-  min-width: 250px;
-  flex-direction: row;
+  justify-content: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.speciality-section {
+  width: 100%;
+  padding: var(--space-9) var(--space-6);
+  display: flex;
+  justify-content: center;
+}
+
+.speciality-container {
+  max-width: var(--container-max-width);
+  width: 100%;
+}
+
+.speciality-header {
+  text-align: center;
+  margin-bottom: var(--space-9);
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+    letter-spacing: -0.02em;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--color-primary-700);
+      border-radius: 2px;
+    }
+  }
+}
+
+.speciality-grid {
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-6);
-  margin: var(--space-9)
 }
 
+.speciality-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-4);
+  background: color-mix(in srgb, var(--color-primary) 20%, white);
+  border-radius: 50%;
+
+  img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+}
+
+/* Responsive - Tablette */
+@media (max-width: 900px) {
+  .speciality-section {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .speciality-header {
+    margin-bottom: var(--space-6);
+
+    h2 {
+      font-size: var(--fs-xl);
+
+      &::after {
+        bottom: -10px;
+        width: 50px;
+      }
+    }
+  }
+}
+
+/* Responsive - Mobile */
 @media (max-width: 760px) {
-  :host {
-    display: flex;
+  .speciality-grid {
     flex-direction: column;
-    gap: var(--space-6);
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .speciality-section {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .speciality-header {
+    margin-bottom: var(--space-5);
+
+    h2 {
+      font-size: var(--fs-lg);
+
+      &::after {
+        bottom: -8px;
+        width: 40px;
+        height: 2px;
+      }
+    }
+  }
+}
+
+/* Accessibilité - Respect des préférences de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    /* no transform-based animations in this component currently */
   }
 }

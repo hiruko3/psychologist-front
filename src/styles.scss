@@ -1,6 +1,12 @@
 @use "sass:color";
 @use "token";
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root, html {
   font-size: 16px;
   scroll-behavior: smooth;

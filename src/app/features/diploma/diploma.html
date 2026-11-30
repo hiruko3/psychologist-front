@@ -9,8 +9,16 @@
     <ul class="diploma-list">
       @for(diploma of diplomas; track diploma) {
         <li class="diploma-item">
-          <span class="diploma-marker"></span>
-          <span class="diploma-text">{{diploma.description}}</span>
+          <details class="diploma-details">
+            <summary class="diploma-summary">
+              <span class="diploma-marker"></span>
+              <span class="diploma-text">{{diploma.description}}</span>
+              <span class="diploma-chevron" aria-hidden="true"></span>
+            </summary>
+            <p class="diploma-detail-content">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+          </details>
         </li>
       }
     </ul>
