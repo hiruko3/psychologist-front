@@ -68,8 +68,67 @@ describe('NavbarComponent', () => {
   it('should not attach a scroll listener when window is undefined (SSR)', () => {
     vi.stubGlobal('window', undefined);
 
-    expect(() => new NavbarComponent()).not.toThrow();
+    expect(() => TestBed.runInInjectionContext(() => new NavbarComponent())).not.toThrow();
 
     vi.unstubAllGlobals();
+  });
+
+  it('should move the focus to the first nav link when the menu is opened', async () => {
+    component.toggleMenu();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const focused = document.activeElement;
+    expect(focused).toBe(component.firstNavLink()?.nativeElement);
+  });
+
+  it('should not move the focus to the burger button when the menu is closed via toggleMenu', async () => {
+    component.toggleMenu();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const burgerFocusSpy = vi.spyOn(component.burgerButton()!.nativeElement, 'focus');
+
+    component.toggleMenu();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(component.menuOpen()).toBe(false);
+    expect(burgerFocusSpy).not.toHaveBeenCalled();
+  });
+
+  it('should close the menu and restore the focus on the burger button when pressing Escape', async () => {
+    component.toggleMenu();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const burgerFocusSpy = vi.spyOn(component.burgerButton()!.nativeElement, 'focus');
+
+    component.onNavKeydown(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(component.menuOpen()).toBe(false);
+    expect(burgerFocusSpy).toHaveBeenCalled();
+  });
+
+  it('should ignore keydown events other than Escape', () => {
+    component.toggleMenu();
+    expect(component.menuOpen()).toBe(true);
+
+    component.onNavKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
+
+    expect(component.menuOpen()).toBe(true);
+  });
+
+  it('should open the Doctolib page when goToDoctoLibSite is called', () => {
+    vi.spyOn(window, 'open').mockImplementation(() => null);
+
+    component.goToDoctoLibSite();
+
+    expect(window.open).toHaveBeenCalledWith(
+      'https://www.doctolib.fr/psychologue/merignac/louise-servais',
+      '_blank',
+    );
   });
 });

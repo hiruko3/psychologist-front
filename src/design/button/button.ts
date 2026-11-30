@@ -28,6 +28,12 @@ export class Button {
    */
   size: InputSignal<ButtonSize> = input<ButtonSize>('sm');
 
+  /**
+   * @description Nom accessible porté par le bouton natif rendu (et non par l'hôte,
+   * qui est un élément générique sans rôle ARIA). Nécessaire notamment quand le libellé
+   * visible peut être masqué en responsive (ex: CTA icône seule sur petit écran).
+   */
+  ariaLabel: InputSignal<string | undefined> = input<string | undefined>(undefined);
 
   get classes() {
     return `btn btn-${this.variant()} btn-${this.size()}`;

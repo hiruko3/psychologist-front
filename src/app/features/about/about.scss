@@ -93,6 +93,11 @@
     margin-top: var(--space-4);
     align-self: center;
   }
+
+  [icon] {
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 /* Responsive - Tablette */
