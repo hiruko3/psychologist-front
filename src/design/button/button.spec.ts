@@ -20,4 +20,12 @@ describe('Button', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should expose the provided ariaLabel on the native button element', () => {
+    fixture.componentRef.setInput('ariaLabel', 'Libellé de test');
+    fixture.detectChanges();
+
+    const nativeButton: HTMLButtonElement = fixture.nativeElement.querySelector('button');
+    expect(nativeButton.getAttribute('aria-label')).toBe('Libellé de test');
+  });
 });

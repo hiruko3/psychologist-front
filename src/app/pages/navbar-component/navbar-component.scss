@@ -82,6 +82,13 @@
     }
   }
 
+  .header-cta {
+    [icon] {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
   .burger {
     display: none; // hidden on desktop
     width: 40px;
@@ -127,18 +134,28 @@
       transform-origin: top;
       transform: scaleY(0);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: transform .15s ease, opacity .15s ease;
+      transition: transform .15s ease, opacity .15s ease, visibility 0s linear .15s;
 
       &.open {
         transform: scaleY(1);
         opacity: 1;
+        visibility: visible;
         pointer-events: auto;
+        transition-delay: 0s;
       }
 
       a {
         padding: 6px 0;
       }
     }
+  }
+}
+
+/* Très petit écran : CTA icône seule pour éviter tout débordement */
+@media (max-width: 420px) {
+  .header-cta .cta-label {
+    display: none;
   }
 }
